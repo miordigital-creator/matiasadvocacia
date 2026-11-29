@@ -11,4 +11,5 @@
 
 - AI calls live in src/lib/*.server.ts (gateway, Responses API) and are exposed via createServerFn in *.functions.ts — keeps the API key server-only.
 
-- "Conte seu caso" calls the Supabase Edge Function resumir-caso via fetch (VITE_SUPABASE_URL + anon/publishable key) — must work on static KingHost hosting, no Lovable AI.
+- "Conte seu caso" posts to the server route /api/public/resumir-caso (Lovable AI Gateway, gpt-6-astra); off-Lovable hosts (KingHost) call the published matiasadvocacia.lovable.app URL with CORS — user chose Lovable AI after deleting the Supabase function.
+- Rate limit for that route uses Supabase table triagem_envios (ip_hash, service role, 5/hour); DB failures fail open so visitors are never blocked by an outage.

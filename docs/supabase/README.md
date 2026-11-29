@@ -1,3 +1,6 @@
+> **Não usado atualmente.** O "Conte seu caso" agora roda em `/api/public/resumir-caso` no site da Lovable
+> (`src/routes/api/public/resumir-caso.ts`). Este código fica guardado só como alternativa.
+
 # Backend no Supabase — função `resumir-caso`
 
 O formulário **"Conte seu caso"** (`src/components/Triagem.tsx`) envia o relato

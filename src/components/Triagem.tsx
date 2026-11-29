@@ -1,17 +1,19 @@
 import { useState } from "react";
-const SUPABASE_URL = import.meta.env["VITE_SUPABASE_URL"] as string;
-const SUPABASE_ANON_KEY = (import.meta.env["VITE_SUPABASE_ANON_KEY"] || import.meta.env["VITE_SUPABASE_PUBLISHABLE_KEY"]) as string;
+// No site da Lovable a chamada é local; em outra hospedagem (KingHost) vai para o site publicado.
+const API_PUBLICADA = "https://matiasadvocacia.lovable.app/api/public/resumir-caso";
+
+function endpoint() {
+  const h = window.location.hostname;
+  const local = h === "localhost" || h.endsWith(".lovable.app") || h.endsWith(".lovableproject.com");
+  return local ? "/api/public/resumir-caso" : API_PUBLICADA;
+}
 
 type Resposta = { ok: true; resumo: string } | { ok: false; erro: string };
 
 async function resumirCaso(area: string, relato: string): Promise<Resposta> {
-  const res = await fetch(`https://ririqcrrridviwcgdieb.supabase.co/functions/v1/resumir-caso`, {
+  const res = await fetch(endpoint(), {
     method: "POST",
-    headers: {
-      "Content-Type": "application/json",
-      apikey: SUPABASE_ANON_KEY,
-      Authorization: `Bearer ${SUPABASE_ANON_KEY}`,
-    },
+    headers: { "Content-Type": "application/json" },
     body: JSON.stringify({ area, relato }),
   });
   const json = (await res.json().catch(() => null)) as Resposta | null;
