@@ -172,16 +172,19 @@ npm run dev
 
 ---
 
-## Backend no Supabase — "Conte seu caso"
+## "Conte seu caso" — como funciona
 
-O formulário "Conte seu caso" chama a Edge Function `resumir-caso` do Supabase:
+O formulário (`src/components/Triagem.tsx`) envia `{ "area", "relato" }` para:
 
 ```text
-https://ririqcrrridviwcgdieb.supabase.co/functions/v1/resumir-caso
+https://matiasadvocacia.lovable.app/api/public/resumir-caso
 ```
 
-- O código que roda na função está em `docs/supabase/resumir-caso.ts`.
-- O passo a passo de publicação, os secrets (`GEMINI_API_KEY`, `ALLOWED_ORIGINS`)
-  e um teste com `curl` estão em `docs/supabase/README.md`.
-- A função usa Google Gemini e não depende de nenhum serviço da Lovable, então o
-  site pode ser hospedado na KingHost mantendo o Supabase como backend.
+- O resumo é gerado pela IA da Lovable no servidor (`src/lib/triagem.server.ts`),
+  sem aconselhamento jurídico. Nenhuma chave fica no navegador.
+- Na Lovable a chamada é feita no próprio endereço; no site da KingHost
+  (`lucasmatias.adv.br`) o formulário chama o endereço publicado acima, que aceita
+  pedidos desse domínio. Por isso o site da Lovable precisa estar publicado.
+- O Supabase guarda só um registro anônimo de envios (tabela `triagem_envios`)
+  para limitar a 5 relatos por hora por visitante.
+- `docs/supabase/` guarda uma versão antiga como Edge Function, hoje não usada.
