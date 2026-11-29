@@ -1,11 +1,10 @@
-// Gera o resumo do "Conte seu caso" com a IA da Lovable e limita envios por visitante.
+// Gera o resumo do "Conte seu caso" com a IA da Lovable (sem limite de envios).
 import { generateResponse, GatewayError, RateLimitError, PaymentRequiredError } from "@lovable.dev/ai-gateway";
 
 export const AREAS = { trabalhista: "Trabalhista", previdenciario: "Previdenciário", outros: "Outros" } as const;
 export type Area = keyof typeof AREAS;
 export type Resposta = { ok: true; resumo: string } | { ok: false; erro: string };
 
-const LIMITE_POR_HORA = 5;
 
 const SYSTEM = `Você organiza relatos de potenciais clientes do escritório Lucas Matias Advocacia (Porto Alegre/RS, Direito do Trabalho e Previdenciário).
 REGRAS: NUNCA dê aconselhamento jurídico, opinião sobre chances, valores, prazos ou estratégias. Apenas resuma o que a pessoa escreveu, de forma neutra e em português.
@@ -21,36 +20,8 @@ Responda em Markdown exatamente com estas seções:
 - Atendimento presencial: Rua Dr. Flores, 323, sala 51, Porto Alegre/RS — segunda a sexta, 8h às 20h
 Finalize com: "Este resumo não é aconselhamento jurídico."`;
 
-async function hashIp(ip: string) {
-  const buf = await crypto.subtle.digest("SHA-256", new TextEncoder().encode(`matias:${ip}`));
-  return Array.from(new Uint8Array(buf), (b) => b.toString(16).padStart(2, "0")).join("");
-}
-
-/** true quando o visitante já passou do limite. Falhas do banco não bloqueiam o visitante. */
-async function excedeuLimite(ip: string) {
-  try {
-    const { supabaseAdmin } = await import("@/integrations/supabase/client.server");
-    const ip_hash = await hashIp(ip);
-    const desde = new Date(Date.now() - 60 * 60 * 1000).toISOString();
-    const { count, error } = await supabaseAdmin
-      .from("triagem_envios")
-      .select("id", { count: "exact", head: true })
-      .eq("ip_hash", ip_hash)
-      .gte("created_at", desde);
-    if (error) throw error;
-    if ((count ?? 0) >= LIMITE_POR_HORA) return true;
-    await supabaseAdmin.from("triagem_envios").insert({ ip_hash });
-    return false;
-  } catch (e) {
-    console.error("triagem limite", e);
-    return false;
-  }
-}
-
 export async function resumirRelato(area: Area, relato: string, ip: string): Promise<Resposta> {
-  if (await excedeuLimite(ip)) {
-    return { ok: false, erro: "Você já enviou vários relatos na última hora. Fale conosco pelo WhatsApp." };
-  }
+  void ip; // sem limite de envios: qualquer pessoa pode enviar quantos relatos quiser
   const falha = "Não foi possível organizar seu relato agora. Fale conosco pelo WhatsApp.";
   try {
     const r = await generateResponse({
