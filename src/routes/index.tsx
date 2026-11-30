@@ -6,18 +6,39 @@ const TITLE = "Lucas Matias Advocacia | Advogado Trabalhista e Previdenciário e
 const DESC = "Orientação jurídica em Direito do Trabalho e Previdenciário, com atendimento presencial em Porto Alegre e online. Conheça o escritório Lucas Matias Advocacia.";
 const WHATS = "https://wa.me/5551992491957?text=" + encodeURIComponent("Olá! Vim pelo site e gostaria de agendar um atendimento.");
 
-const jsonLd = {
+const SITE = "https://lucasmatias.adv.br/";
+const LOGO_ABS = "https://lucasmatias.adv.br/matias-advocacia-logo.webp";
+
+const buildJsonLd = () => ({
   "@context": "https://schema.org",
-  "@type": "LegalService",
-  name: "Lucas Matias Advocacia",
-  description: DESC,
-  telephone: "+55 51 99249-1957",
-  address: { "@type": "PostalAddress", streetAddress: "Rua Dr. Flores, 323, sala 51", addressLocality: "Porto Alegre", addressRegion: "RS", addressCountry: "BR" },
-  areaServed: { "@type": "City", name: "Porto Alegre" },
-  openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "20:00" }],
-  knowsAbout: ["Direito do Trabalho", "Direito Previdenciário"],
-  sameAs: ["https://www.instagram.com/matiasadvocaciars/", "https://share.google/UQiVHLwbqKCf5Lgwa"],
-};
+  "@graph": [
+    {
+      "@type": "LegalService",
+      "@id": "https://lucasmatias.adv.br/#escritorio",
+      name: "Lucas Matias Advocacia",
+      url: SITE,
+      image: LOGO_ABS,
+      logo: LOGO_ABS,
+      description: DESC,
+      telephone: "+55 51 99249-1957",
+      address: { "@type": "PostalAddress", streetAddress: "Rua Dr. Flores, 323, sala 51", addressLocality: "Porto Alegre", addressRegion: "RS", addressCountry: "BR" },
+      hasMap: "https://share.google/UQiVHLwbqKCf5Lgwa",
+      areaServed: [
+        { "@type": "City", name: "Porto Alegre" },
+        { "@type": "AdministrativeArea", name: "Região Metropolitana de Porto Alegre" },
+      ],
+      contactPoint: { "@type": "ContactPoint", telephone: "+55 51 99249-1957", contactType: "customer service", availableLanguage: "pt-BR" },
+      openingHoursSpecification: [{ "@type": "OpeningHoursSpecification", dayOfWeek: ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"], opens: "08:00", closes: "20:00" }],
+      knowsAbout: ["Direito do Trabalho", "Direito Previdenciário"],
+      sameAs: ["https://www.instagram.com/matiasadvocaciars/", "https://share.google/UQiVHLwbqKCf5Lgwa"],
+    },
+    { "@type": "WebSite", "@id": "https://lucasmatias.adv.br/#site", url: SITE, name: "Lucas Matias Advocacia", inLanguage: "pt-BR", publisher: { "@id": "https://lucasmatias.adv.br/#escritorio" } },
+    {
+      "@type": "FAQPage",
+      mainEntity: faq.map(([q, a]) => ({ "@type": "Question", name: q, acceptedAnswer: { "@type": "Answer", text: a } })),
+    },
+  ],
+});
 
 export const Route = createFileRoute("/")({
   head: () => ({
@@ -28,9 +49,18 @@ export const Route = createFileRoute("/")({
       { property: "og:description", content: DESC },
       { property: "og:type", content: "website" },
       { property: "og:locale", content: "pt_BR" },
+      { property: "og:url", content: SITE },
+      { property: "og:image", content: LOGO_ABS },
+      { property: "og:image:alt", content: "Lucas Matias Advocacia" },
       { name: "twitter:card", content: "summary_large_image" },
+      { name: "twitter:title", content: TITLE },
+      { name: "twitter:description", content: DESC },
+      { name: "twitter:image", content: LOGO_ABS },
+      { name: "robots", content: "index, follow, max-image-preview:large" },
+      { name: "theme-color", content: "#0f2341" },
     ],
-    scripts: [{ type: "application/ld+json", children: JSON.stringify(jsonLd) }],
+    links: [{ rel: "canonical", href: SITE }],
+    scripts: [{ type: "application/ld+json", children: JSON.stringify(buildJsonLd()) }],
   }),
   component: Index,
 });
@@ -64,7 +94,7 @@ function Index() {
       <header className="sticky top-0 z-40 border-b border-navy-foreground/10 bg-navy">
         <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
           <a href="#inicio" aria-label="Lucas Matias Advocacia, início">
-            <img src={logo.url} alt="Matias Advocacia" width={600} height={189} className="h-10 w-auto md:h-12" />
+            <img src={logo.url} alt="Matias Advocacia" width={600} height={189} fetchPriority="high" decoding="async" className="h-10 w-auto md:h-12" />
           </a>
           <nav aria-label="Navegação principal" className="hidden gap-7 text-sm text-navy-foreground/80 md:flex">
             <a href="#areas" className="hover:text-gold">Áreas de atuação</a>
