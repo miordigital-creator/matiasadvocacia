@@ -127,7 +127,7 @@ function Index() {
         </section>
 
         <section id="areas" aria-labelledby="areas-t" className="mx-auto max-w-6xl px-5 py-20 md:py-24">
-          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent">Áreas de atuação</p>
+          <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent-strong">Áreas de atuação</p>
           <h2 id="areas-t" className="mt-3 max-w-2xl font-display text-4xl font-semibold text-primary md:text-5xl">Como o escritório pode ajudar você</h2>
           <div className="mt-12 grid gap-6 md:grid-cols-2">
             <article className="rounded-lg border-t-4 border-gold bg-card p-8 shadow-soft">
@@ -165,7 +165,7 @@ function Index() {
 
         <section id="triagem" aria-labelledby="triagem-t" className="bg-secondary">
           <div className="mx-auto max-w-6xl px-5 py-20 md:py-24">
-            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent">Primeiro passo</p>
+            <p className="text-xs font-semibold uppercase tracking-[0.3em] text-accent-strong">Primeiro passo</p>
             <h2 id="triagem-t" className="mt-3 font-display text-4xl font-semibold text-primary md:text-5xl">Conte seu caso</h2>
             <p className="mb-10 mt-3 max-w-2xl text-muted-foreground">Descreva sua situação. A ferramenta organiza seu relato para facilitar a conversa com o escritório.</p>
             <Triagem />
@@ -209,10 +209,12 @@ function Index() {
         </div>
       </footer>
 
+      <aside aria-label="Atalho para o WhatsApp">
       <a href={WHATS} target="_blank" rel="noopener noreferrer" aria-label="Falar no WhatsApp"
         className="fixed bottom-5 right-5 z-50 flex h-14 w-14 items-center justify-center rounded-full bg-whatsapp text-whatsapp-foreground shadow-soft transition hover:scale-105">
         <svg aria-hidden="true" viewBox="0 0 24 24" className="h-7 w-7 fill-current"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2s-1 .3-3.4-.7a11.6 11.6 0 0 1-4.6-4.1c-.4-.5-1-1.6-1-2.6s.6-1.6.8-1.8.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.2-.3.3-.1.6a8.7 8.7 0 0 0 4 3.5c.3.1.5.1.6-.1l.9-1.1c.2-.3.4-.2.6-.1l2 .9c.3.2.5.2.5.4s.1.7-.3 1.2Z"/></svg>
       </a>
+      </aside>
     </>
   );
 }
