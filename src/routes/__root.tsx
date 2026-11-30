@@ -79,6 +79,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
+      { name: "google-site-verification", content: "gNEKXgYOrrM3ca-fXzLlpWXfWM0G3tnplvkvICJWy1Q" },
       { title: "Lucas Matias Advocacia" },
       { property: "og:site_name", content: "Lucas Matias Advocacia" },
       { property: "og:type", content: "website" },
